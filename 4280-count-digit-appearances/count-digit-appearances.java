@@ -1,14 +1,14 @@
 class Solution {
     public int countDigitOccurrences(int[] nums, int digit) {
-        StringBuilder str = new StringBuilder();
-        for(int i=0;i<nums.length;i++){
-            str.append(nums[i]);
+        int count =0;
+        for(int num:nums){
+            int ld = 0;
+            while(num>0){
+                ld = num%10;
+                if(ld%10==digit) count++;
+                num /=10;
+            }
         }
-        int c = 0;
-        for(int i=0;i<str.length();i++){
-            char ch = str.charAt(i);
-            if(ch-'0'==digit) c++; 
-        }
-        return c;
+        return count;
     }
 }
