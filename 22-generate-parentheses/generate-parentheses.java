@@ -1,24 +1,16 @@
-import java.util.ArrayList;
-import java.util.List;
-
 class Solution {
+    List<String> ans = new ArrayList<>(); 
     public List<String> generateParenthesis(int n) {
-        List<String> result = new ArrayList<>();
-        backtrack(result, "", 0, 0, n);
-        return result;
+        Generate(n,0,0,"");
+        return ans;
     }
-    
-    private void backtrack(List<String> result, String current, int openCount, int closeCount, int n) {
-        if (openCount == n && closeCount == n) {
-            result.add(current);
+    public void Generate(int n,int open, int close, String s){
+        if(s.length() == 2*n){
+            ans.add(s);
             return;
         }
-        
-        if (openCount < n) {
-            backtrack(result, current + "(", openCount + 1, closeCount, n);
-        }
-        if (closeCount < openCount) {
-            backtrack(result, current + ")", openCount, closeCount + 1, n);
-        }
+        if(open<n) Generate(n,open+1,close,s+'(');
+        if(close<open) Generate(n,open,close+1,s+')');
+
     }
 }
